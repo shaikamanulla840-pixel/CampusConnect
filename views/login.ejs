@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'CampusConnect - Login' }) %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div id="app-content" data-page="login">
+    <section class="cc-subhero">
+      <div class="container">
+        <p class="cc-eyebrow">Welcome back</p>
+        <h1 class="cc-subhero-title">Log in</h1>
+        <p class="cc-subhero-sub">Log in to post, edit, or delete your own Lost &amp; Found reports and events.</p>
+      </div>
+    </section>
+
+    <main class="container cc-page cc-auth-page">
+      <section class="form-section cc-auth-card">
+        <h2>Login</h2>
+
+        <% if (errors && errors.length > 0) { %>
+          <div class="error-summary">
+            <strong>Please fix the following:</strong>
+            <ul>
+              <% errors.forEach(err => { %>
+                <li><%= err.message %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form action="/login" method="POST" class="app-form" id="loginForm" novalidate>
+          <input type="hidden" name="next" value="<%= next || '/' %>">
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@campus.edu"
+                   value="<%= oldInput.email || '' %>" required>
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <button type="submit" class="btn-primary">Log In</button>
+        </form>
+
+        <p class="cc-auth-switch">Don't have an account? <a href="/register">Register</a></p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="cc-footer">
+    Built for the Cognifyz Full Stack Development Internship — Task 1 through Task 8
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/validation.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'CampusConnect - Home' }) %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- Task 4: everything here is what the client-side router swaps in/out
+       when navigating between pages without a full reload. The navbar and
+       footer stay put since they're identical on every page. -->
+  <div id="app-content" data-page="home">
+    <!-- Task 3: hero band - the first thing anyone sees, styled like a campus
+         noticeboard header. Full-width band with a constrained inner container. -->
+    <section class="cc-hero">
+      <div class="container">
+        <p class="cc-eyebrow">The campus, all in one place</p>
+        <h1 class="cc-hero-title">CampusConnect</h1>
+        <p class="cc-hero-sub">
+          Report a lost item, post what you found, or let the campus know what's happening.
+          No sign-up walls, no clutter — just the board.
+        </p>
+
+        <div class="row cc-stats g-3">
+          <div class="col-6 col-md-3">
+            <span class="cc-stat-value"><%= lostFoundCount %></span>
+            <span class="cc-stat-label">Lost &amp; Found reports</span>
+          </div>
+          <div class="col-6 col-md-3">
+            <span class="cc-stat-value"><%= eventsCount %></span>
+            <span class="cc-stat-label">Upcoming events</span>
+          </div>
+          <div class="col-6 col-md-3">
+            <span class="cc-stat-value">2</span>
+            <span class="cc-stat-label">Modules live</span>
+          </div>
+          <div class="col-6 col-md-3">
+            <span class="cc-stat-value">6</span>
+            <span class="cc-stat-label">Modules planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container cc-page">
+      <h2 class="cc-section-title">What do you need today?</h2>
+
+      <!-- Task 3: responsive grid - 1 column on phones, 2 on tablets, 4 on desktop -->
+      <div class="row g-4 cc-module-grid">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/lostfound" class="pin-card pin-card-link">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="pin-card-icon">📢</span>
+            <h3>Lost &amp; Found</h3>
+            <p>Report a lost item or something you found on campus.</p>
+            <span class="pin-card-count"><%= lostFoundCount %> active listing<%= lostFoundCount === 1 ? '' : 's' %></span>
+          </a>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/events" class="pin-card pin-card-link">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="pin-card-icon">📅</span>
+            <h3>Events</h3>
+            <p>Browse and post upcoming campus events.</p>
+            <span class="pin-card-count"><%= eventsCount %> upcoming event<%= eventsCount === 1 ? '' : 's' %></span>
+          </a>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="pin-card pin-card-disabled">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="pin-card-icon">🤝</span>
+            <h3>Skill Exchange</h3>
+            <p>Trade what you know for what you want to learn.</p>
+            <span class="pin-card-count">Coming in a later task</span>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="pin-card pin-card-disabled">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="pin-card-icon">📚</span>
+            <h3>Study Resources</h3>
+            <p>Share notes, guides, and past papers.</p>
+            <span class="pin-card-count">Coming in a later task</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="cc-footer">
+    Built for the Cognifyz Full Stack Development Internship — Task 1 through Task 8
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/validation.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

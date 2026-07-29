@@ -1,0 +1,933 @@
+/* ============================================================
+   CampusConnect — Design Tokens
+   Direction: a campus noticeboard, not a generic SaaS template.
+   Deep chalkboard-green header band, warm paper body, mustard
+   pins, and "pinned note" cards as the one signature motif.
+   ============================================================ */
+:root {
+  /* Color */
+  --ink: #1E2A24;              /* near-black, slightly green-cast — body text */
+  --board: #1F3A2E;             /* deep chalkboard green — hero + nav band */
+  --board-deep: #172C22;        /* darker shade for gradients/hover on the band */
+  --paper: #F4F5F0;             /* cool off-white page background (not warm cream) */
+  --card: #FFFFFF;              /* card surfaces */
+  --gold: #D9A441;              /* campus gold — the pin, primary accent */
+  --gold-deep: #B9862F;         /* pressed/hover state of gold */
+  --rust: #B5502D;              /* "lost" tag, danger-adjacent but warmer than pure red */
+  --pine: #2F6B4F;              /* "found" tag / success */
+  --denim: #3A5A85;             /* links / info accents */
+  --muted: #667066;             /* secondary text, green-gray */
+  --line: #E1E4DC;              /* hairline borders */
+  --danger: #B5502D;
+  --success: #2F6B4F;
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+a {
+  color: var(--denim);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   Navbar (Bootstrap structure + our palette on top)
+   ============================================================ */
+.campus-nav {
+  background: var(--board);
+  padding: 0.85rem 0;
+}
+
+.campus-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #FAF8F0 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.campus-pin {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.25);
+  display: inline-block;
+}
+
+.campus-nav-links .nav-link {
+  color: rgba(250, 248, 240, 0.78) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+
+.campus-nav-links .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s var(--ease);
+}
+
+.campus-nav-links .nav-link:hover,
+.campus-nav-links .nav-link.active {
+  color: #FAF8F0 !important;
+}
+
+.campus-nav-links .nav-link:hover::after,
+.campus-nav-links .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-toggler {
+  border-color: rgba(250, 248, 240, 0.4);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(217, 164, 65, 0.4);
+}
+
+/* ============================================================
+   Hero band (home page) + subhero band (module pages)
+   ============================================================ */
+.cc-hero {
+  background: linear-gradient(160deg, var(--board) 0%, var(--board-deep) 100%);
+  padding: 3.5rem 0 2.75rem;
+  color: #FAF8F0;
+}
+
+.cc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.75rem;
+}
+
+.cc-hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: #FAF8F0;
+  margin-bottom: 0.75rem;
+  animation: fadeInUp 0.6s var(--ease) both;
+}
+
+.cc-hero-sub {
+  max-width: 42rem;
+  color: rgba(250, 248, 240, 0.82);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.6s var(--ease) both;
+  animation-delay: 0.08s;
+}
+
+.cc-stats {
+  animation: fadeInUp 0.6s var(--ease) both;
+  animation-delay: 0.16s;
+}
+
+.cc-stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.cc-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(250, 248, 240, 0.7);
+  margin-top: 0.3rem;
+}
+
+.cc-subhero {
+  background: linear-gradient(160deg, var(--board) 0%, var(--board-deep) 100%);
+  padding: 2.25rem 0 2rem;
+  color: #FAF8F0;
+}
+
+.cc-subhero-title {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: #FAF8F0;
+  margin-bottom: 0.4rem;
+}
+
+.cc-subhero-sub {
+  color: rgba(250, 248, 240, 0.82);
+  margin: 0;
+  max-width: 40rem;
+}
+
+.cc-page {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.cc-section-title {
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ============================================================
+   Signature element: the pinned note card
+   Used for home-page module tiles AND list entries (smaller
+   variant). A hand-pinned notice: subtle rotation, a gold pin,
+   straightens and lifts on hover.
+   ============================================================ */
+.pin-card {
+  position: relative;
+  display: block;
+  background: var(--card);
+  border-radius: 4px;
+  padding: 1.6rem 1.4rem 1.4rem;
+  height: 100%;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(30, 42, 36, 0.08);
+  border: 1px solid var(--line);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  animation: fadeInUp 0.5s var(--ease) both;
+}
+
+/* Alternate slight rotation, like notes pinned by hand at different angles */
+.cc-module-grid > div:nth-child(odd) .pin-card {
+  transform: rotate(-0.6deg);
+}
+.cc-module-grid > div:nth-child(even) .pin-card {
+  transform: rotate(0.6deg);
+}
+.cc-module-grid > div:nth-child(1) .pin-card { animation-delay: 0s; }
+.cc-module-grid > div:nth-child(2) .pin-card { animation-delay: 0.06s; }
+.cc-module-grid > div:nth-child(3) .pin-card { animation-delay: 0.12s; }
+.cc-module-grid > div:nth-child(4) .pin-card { animation-delay: 0.18s; }
+
+.pin-card-link:hover,
+.pin-card-link:focus-visible {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 0 12px 24px rgba(30, 42, 36, 0.14);
+  border-color: var(--gold);
+}
+
+.pin-dot {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.pin-card-icon {
+  font-size: 1.7rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.pin-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.pin-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 0.9rem;
+}
+
+.pin-card-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold-deep);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pin-card-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pin-card-disabled .pin-card-count {
+  color: var(--muted);
+}
+
+/* Smaller variant used in the Lost & Found / Events list grids */
+.pin-card-small {
+  transform: none !important;
+  padding: 1.25rem 1.2rem 1.1rem;
+}
+
+.pin-card-small:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 20px rgba(30, 42, 36, 0.12);
+}
+
+.pin-card-small h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.35rem;
+}
+
+.pin-card-small p {
+  margin: 0.25rem 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.pin-card-small .meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.form-section,
+.list-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.6rem;
+  height: 100%;
+}
+
+.form-section h2,
+.list-section h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.app-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--paper);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.18);
+  background: var(--card);
+}
+
+.btn-primary {
+  align-self: flex-start;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 0.65rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.btn-primary:hover {
+  background: var(--gold-deep);
+  box-shadow: 0 6px 14px rgba(185, 134, 47, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   Validation feedback (Task 2, restyled for Task 3)
+   ============================================================ */
+.error-summary {
+  background: #FBEDE7;
+  border: 1px solid #E2B7A4;
+  color: var(--rust);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.error-summary strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.field-error {
+  color: var(--rust);
+  font-size: 0.8rem;
+  min-height: 1em;
+}
+
+.input-invalid {
+  border-color: var(--rust) !important;
+  background: #FFF7F4 !important;
+}
+
+.success-banner {
+  background: #E7F1EB;
+  border: 1px solid #A9CDB8;
+  color: var(--pine);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   Badges + delete button
+   ============================================================ */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.badge-lost {
+  background: #FBEDE7;
+  color: var(--rust);
+}
+
+.badge-found {
+  background: #E7F1EB;
+  color: var(--pine);
+}
+
+.btn-delete {
+  margin-top: 0.7rem;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--rust);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.btn-delete:hover {
+  background: #FBEDE7;
+  border-color: var(--rust);
+}
+
+.empty-state {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.cc-footer {
+  text-align: center;
+  padding: 1.75rem 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+/* ============================================================
+   Task 4: Client-side router - fade transition while #app-content
+   is swapped for a new page's content
+   ============================================================ */
+#app-content {
+  transition: opacity 0.15s var(--ease);
+  opacity: 1;
+}
+
+#app-content.is-swapping {
+  opacity: 0;
+}
+
+/* ============================================================
+   Task 4: Search + filter toolbar (Lost & Found / Events lists)
+   ============================================================ */
+.cc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.js-search-input {
+  flex: 1 1 220px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: var(--paper);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.js-search-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.18);
+  background: var(--card);
+}
+
+.cc-filter-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.cc-filter-btn {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.cc-filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.cc-filter-btn.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   Button ripple (small-improvement request)
+   ============================================================ */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: rippleExpand 0.55s ease-out;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   404 page
+   ============================================================ */
+.cc-notfound {
+  display: flex;
+  justify-content: center;
+}
+
+.cc-notfound-card {
+  max-width: 26rem;
+  text-align: center;
+  transform: none;
+}
+
+.cc-notfound-card .pin-card-icon {
+  font-size: 2.2rem;
+}
+
+.cc-notfound-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.cc-notfound-card p {
+  margin-bottom: 1.25rem;
+}
+
+.cc-notfound-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cc-link-secondary {
+  color: var(--denim);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================
+   Small-improvement: a bit more mobile breathing room
+   ============================================================ */
+@media (max-width: 576px) {
+  .cc-hero {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .cc-subhero {
+    padding: 2rem 0 1.75rem;
+  }
+
+  .cc-page {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .cc-hero-sub,
+  .cc-subhero-sub {
+    font-size: 0.95rem;
+  }
+
+  .form-section,
+  .list-section {
+    padding: 1.25rem;
+  }
+
+  .row.g-4 {
+    --bs-gutter-y: 1.75rem;
+  }
+
+  .row.g-3.cc-list-grid {
+    --bs-gutter-y: 1rem;
+  }
+
+  .cc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-filter-group {
+    justify-content: stretch;
+  }
+
+  .cc-filter-btn {
+    flex: 1;
+  }
+}
+
+/* ============================================================
+   Task 5: Inline edit form + card actions (Edit/Delete via API)
+   ============================================================ */
+.pin-card-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.7rem;
+}
+
+.btn-edit {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--denim);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.btn-edit:hover {
+  background: #EAF0F7;
+  border-color: var(--denim);
+}
+
+.js-delete-fallback {
+  display: inline-block;
+}
+
+/* While editing, hide the read-only view and show only the form */
+.pin-card.is-editing .pin-card-view {
+  display: none;
+}
+
+.pin-card-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pin-card-edit-form .form-row input,
+.pin-card-edit-form .form-row textarea {
+  font-size: 0.88rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.pin-card-edit-form .form-row label {
+  font-size: 0.78rem;
+}
+
+.pin-card-edit-actions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.pin-card-edit-actions .btn-save {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.btn-cancel {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.api-error-box {
+  font-size: 0.8rem;
+}
+
+/* ============================================================
+   Task 6: Auth pages, navbar login state, password meter
+   ============================================================ */
+.campus-nav-greeting {
+  color: rgba(250, 248, 240, 0.85);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.5rem;
+  display: inline-block;
+}
+
+.campus-nav-logout-form {
+  display: inline-block;
+  margin: 0;
+}
+
+.campus-nav-logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.campus-nav-cta {
+  background: var(--gold);
+  color: var(--ink) !important;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem !important;
+}
+
+.campus-nav-cta::after {
+  display: none;
+}
+
+.cc-auth-page {
+  display: flex;
+  justify-content: center;
+}
+
+.cc-auth-card {
+  max-width: 28rem;
+  width: 100%;
+}
+
+.cc-auth-switch {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cc-login-prompt {
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0;
+}
+
+.cc-password-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.cc-password-meter-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.cc-password-meter-bar span {
+  display: block;
+  height: 100%;
+  width: 33%;
+  border-radius: 999px;
+  transition: width 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.cc-password-meter-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 3.5rem;
+}
+
+.cc-password-meter-weak .cc-password-meter-bar span {
+  width: 33%;
+  background: var(--rust);
+}
+.cc-password-meter-weak .cc-password-meter-label { color: var(--rust); }
+
+.cc-password-meter-medium .cc-password-meter-bar span {
+  width: 66%;
+  background: var(--gold-deep);
+}
+.cc-password-meter-medium .cc-password-meter-label { color: var(--gold-deep); }
+
+.cc-password-meter-strong .cc-password-meter-bar span {
+  width: 100%;
+  background: var(--pine);
+}
+.cc-password-meter-strong .cc-password-meter-label { color: var(--pine); }
+
+/* ============================================================
+   Task 7: Weather check button + result
+   ============================================================ */
+.btn-weather {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--pine);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.btn-weather:hover {
+  background: #E7F1EB;
+  border-color: var(--pine);
+}
+
+.btn-weather:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cc-weather-result {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}

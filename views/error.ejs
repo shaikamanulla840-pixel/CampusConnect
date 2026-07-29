@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head', { pageTitle: 'CampusConnect - Something went wrong' }) %>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <section class="cc-subhero">
+    <div class="container">
+      <p class="cc-eyebrow">Error <%= status %></p>
+      <h1 class="cc-subhero-title">Something didn't work.</h1>
+      <p class="cc-subhero-sub"><%= message %></p>
+    </div>
+  </section>
+
+  <main class="container cc-page cc-notfound">
+    <div class="pin-card cc-notfound-card">
+      <span class="pin-dot" aria-hidden="true"></span>
+      <span class="pin-card-icon">⚠️</span>
+      <h2>Let's get you back on track</h2>
+      <p>Try again, or head back to the board.</p>
+      <div class="cc-notfound-links">
+        <a href="/" class="btn-primary">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cc-footer">
+    Built for the Cognifyz Full Stack Development Internship — Task 1 through Task 8
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

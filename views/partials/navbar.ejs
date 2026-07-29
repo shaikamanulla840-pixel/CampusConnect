@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-md campus-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand campus-brand" href="/">
+      <span class="campus-pin" aria-hidden="true"></span>CampusConnect
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#campusNavLinks" aria-controls="campusNavLinks"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="campusNavLinks">
+      <ul class="navbar-nav ms-auto campus-nav-links">
+        <li class="nav-item">
+          <a href="/" class="nav-link <%= activePage === 'home' ? 'active' : '' %>">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="/lostfound" class="nav-link <%= activePage === 'lostfound' ? 'active' : '' %>">Lost &amp; Found</a>
+        </li>
+        <li class="nav-item">
+          <a href="/events" class="nav-link <%= activePage === 'events' ? 'active' : '' %>">Events</a>
+        </li>
+
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <li class="nav-item campus-nav-user">
+            <span class="campus-nav-greeting">Hi, <%= currentUser.name %></span>
+          </li>
+          <li class="nav-item">
+            <form action="/logout" method="POST" class="campus-nav-logout-form">
+              <button type="submit" class="nav-link campus-nav-logout-btn">Logout</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a href="/login" class="nav-link <%= activePage === 'login' ? 'active' : '' %>">Login</a>
+          </li>
+          <li class="nav-item">
+            <a href="/register" class="nav-link campus-nav-cta <%= activePage === 'register' ? 'active' : '' %>">Register</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
