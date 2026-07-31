@@ -85,7 +85,7 @@ each time. Current progress: **Task 1 ✅ Task 2 ✅ Task 3 ✅ Task 4 ✅ Task 
 
 ---
 
-## ✅ Task 5: API Integration and Front-End Interaction
+
 
 > Objective: Introduce server-client communication through a RESTful API.
 
